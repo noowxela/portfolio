@@ -3,7 +3,7 @@
 - **Repo:** `01_project/o000o_active/portfolio`
 - **Status:** `draft`
 - **Date:** 2026-10-18
-- **Related:** [architecture.md](../architecture.md), [031-vite-migration.md](./031-vite-migration.md)
+- **Related:** [architecture.md](../architecture.md), [031-vite-migration.md](../archive/sdd/031-vite-migration.md)
 
 ## 1. Context / current architecture
 

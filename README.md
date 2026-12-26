@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3001/portfolio/](http://localhost:3001/portfolio/). Port 3000 stays free for the Next checkout of this repo. Edit [`data/demos.ts`](./data/demos.ts) to add or change gallery items.
+Open [http://localhost:3001/portfolio/](http://localhost:3001/portfolio/). Leave port 3000 for the other checkout. Edit [`data/demos.ts`](./data/demos.ts) to add or change gallery items.
 
 ## GitHub Pages
 
@@ -21,7 +21,7 @@ Push to `main` and the Deploy GitHub Pages workflow builds `dist/` and publishes
 
 ```bash
 npm run build                 # Vite build plus HTML shells in dist/
-node scripts/serve-pages.mjs # http://127.0.0.1:3100/portfolio/
+node scripts/serve-pages.mjs  # http://127.0.0.1:3100/portfolio/
 ```
 
 Dev and production both use base path `/portfolio/`.
@@ -29,8 +29,10 @@ Dev and production both use base path `/portfolio/`.
 ## Scripts
 
 ```bash
-npm run dev      # Vite on port 3001
-npm run build    # dist/
-npm run preview  # port 3002
+npm run dev        # Vite on port 3001
+npm run build      # dist/
+npm run preview    # port 3002
 npm run lint
+npm run typecheck
+npm run check:repo
 ```
