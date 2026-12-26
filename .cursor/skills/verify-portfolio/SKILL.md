@@ -1,6 +1,6 @@
 ---
 name: verify-portfolio
-description: "Drive the portfolio Next.js site in a browser and prove a page works. Use when changing portfolio UI, routing, or the discs board, or when asked to verify the portfolio app."
+description: "Drive the portfolio Vite + React Router site in a browser and prove a page works. Use when changing portfolio UI, routing, or the discs board, or when asked to verify the portfolio app."
 ---
 
 # Verify portfolio
@@ -9,7 +9,7 @@ Portfolio is a static Vite site mounted at `/portfolio/`. A user moves through t
 
 Never drive the user's dev server on port 3000 or 3001. This skill builds `dist/` and serves it on `127.0.0.1:3100/portfolio/` (`VERIFY_PORT` to move it). One verification server at a time. If port 3100 is already taken by something this run did not start, stop and pick another port. Do not kill that process.
 
-Commands run from `01_project/o000o_active/portfolio`:
+Commands run from the portfolio repo root:
 
 ```bash
 node .cursor/skills/verify-portfolio/verify.mjs launch
