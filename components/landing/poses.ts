@@ -8,7 +8,7 @@ export type PoseId = 'hello' | EntryId
  * entry at it; the sampler and the morph pick it up without other changes.
  */
 export type Pose = {
-  /** Public path (withBasePath is applied when loading). */
+  /** Public path (asset() is applied when loading). */
   image: string
   /** Source crop in 0..1 of the photo: x, y, width, height (y from the top). */
   crop: readonly [number, number, number, number]

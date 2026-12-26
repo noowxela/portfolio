@@ -31,5 +31,20 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Unit checks
+        run: npm test
+
+      - name: Docs checks
+        run: npm run check:docs
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
       - name: Typecheck, build and prerender
         run: npm run build
+
+      - name: Prerendered HTML shells
+        run: npm run check:shells
+
+      - name: Smoke built site
+        run: npm run smoke

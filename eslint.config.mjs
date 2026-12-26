@@ -21,6 +21,30 @@ export default tseslint.config(
       'jsx-a11y/no-redundant-roles': 'off',
       'jsx-a11y/interactive-supports-focus': 'off',
       'jsx-a11y/no-noninteractive-element-interactions': 'off',
+      // Public files must go through asset() so they load under /portfolio/.
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'JSXAttribute[name.name=/^(src|href|poster)$/] > Literal[value=/^\\/(thumbs|portrait|models)\\//]',
+          message: 'Public asset paths in src/href/poster must go through asset() from lib/asset.ts.',
+        },
+        {
+          selector:
+            'JSXAttribute[name.name=/^(src|href|poster)$/] > JSXExpressionContainer > Literal[value=/^\\/(thumbs|portrait|models)\\//]',
+          message: 'Public asset paths in src/href/poster must go through asset() from lib/asset.ts.',
+        },
+        {
+          selector:
+            'JSXAttribute[name.name=/^(src|href|poster)$/] > TemplateLiteral[expressions.length=0][quasis.0.value.cooked=/^\\/(thumbs|portrait|models)\\//]',
+          message: 'Public asset paths in src/href/poster must go through asset() from lib/asset.ts.',
+        },
+        {
+          selector:
+            'JSXAttribute[name.name=/^(src|href|poster)$/] > JSXExpressionContainer > TemplateLiteral[expressions.length=0][quasis.0.value.cooked=/^\\/(thumbs|portrait|models)\\//]',
+          message: 'Public asset paths in src/href/poster must go through asset() from lib/asset.ts.',
+        },
+      ],
     },
   },
 )
