@@ -13,3 +13,18 @@ Theme lives in `src/theme.tsx`. The storage key is `theme`. The blocking script 
 Do not change disc tilt in `components/discs/*`. A `React.lazy` import is the only edit that belongs there.
 
 Verify with `.cursor/skills/verify-portfolio`. It builds and serves `dist/` at `http://127.0.0.1:3100/portfolio/`. Do not drive ports 3000 or 3001.
+
+
+## Rules and enforcement
+
+| Rule | Enforced by |
+| --- | --- |
+| Not a Next.js app: no `app/`, `next.config`, or `next/*` imports | `npm run check:repo` (`scripts/check-repo.mjs`), run in CI |
+| Every route in `src/routes.tsx` has an entry in `src/routes.meta.json`, and vice versa | `npm run check:repo`, run in CI |
+| Public files referenced by root-absolute paths (`/thumbs/...`, `/portrait/...`, `/models/...`) exist in `public/` | `npm run check:repo`, run in CI |
+| No env files committed | `npm run check:repo`, run in CI |
+| Lint passes | `npm run lint`, run in CI |
+| Types check, build and prerender succeed (a type error used to surface only in the Pages deploy) | `npm run build`, run in CI on pull requests and `main` |
+| Public files go through `asset()` in `lib/asset.ts` so they load under `/portfolio/` | Review only |
+| Do not wrap the tree in `<StrictMode>`; do not change disc tilt in `components/discs/*` | Review only (judgment calls) |
+| Prove UI changes with `.cursor/skills/verify-portfolio` | Verification skill (manual run) |
