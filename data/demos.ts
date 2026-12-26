@@ -22,7 +22,7 @@ export function demoLiveUrl(demo: Demo) {
   return demo.liveUrl ?? demo.embedUrl
 }
 
-/** Best preview image: the real screenshot when there is one, else the SVG. Pass through withBasePath. */
+/** Best preview image: the real screenshot when there is one, else the SVG. Pass through asset(). */
 export function demoThumb(demo: Demo) {
   return demo.shot ?? demo.thumb
 }
