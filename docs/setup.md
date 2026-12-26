@@ -24,7 +24,9 @@ npm run build      # tsc --noEmit, Vite build, one HTML shell per route
 npm run preview    # port 3002
 npm run lint
 npm run typecheck
+npm test
 npm run check:repo
+npm run check:docs
 ```
 
-CI also runs the repo checks. `VITE_SITE_URL` defaults to `https://noowxela.github.io/portfolio`. GitHub Pages publishes `dist/` at `/portfolio/`.
+CI also runs those checks, then `npm run check:shells` and `npm run smoke` after the build. `VITE_SITE_URL` defaults to `https://noowxela.github.io/portfolio`. GitHub Pages publishes `dist/` at `/portfolio/`.

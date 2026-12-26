@@ -22,7 +22,7 @@ GitHub only serves `https://noowxela.github.io/` from a repository named exactly
 - A second repository that only redirects `/portfolio/` to `/`.
 - Keeping `https://noowxela.github.io/portfolio/...` working after the move.
 - Renaming the local folder `portfolio/`.
-- Moving dev from port 3001 to 3000 (still listed in `docs/todo.md`).
+- Moving dev from port 3001 to 3000.
 - Changing disc tilt, routes, or page content.
 
 ## 3. Questions asked and answers

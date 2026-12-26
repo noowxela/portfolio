@@ -34,5 +34,7 @@ npm run build      # dist/
 npm run preview    # port 3002
 npm run lint
 npm run typecheck
+npm test
 npm run check:repo
+npm run check:docs
 ```
