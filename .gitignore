@@ -14,6 +14,12 @@
 /coverage
 .verify/
 
+# phase 3 blinded ablation workspaces and unblinded scores
+eval/phase3/.work/
+eval/phase3/.blind/
+eval/phase3/results/scores/
+eval/phase3/results/scorecard.md
+
 # next.js
 /.next/
 /out/

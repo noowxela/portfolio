@@ -1,0 +1,156 @@
+{
+  "protocol": "phase3-blinded-ablation",
+  "repo": "noowxela/portfolio",
+  "base": "main",
+  "baseCommitHint": "637f024 Merge pull request #25",
+  "registeredAt": "2026-12-27",
+  "seed": 20261227,
+  "replicatesPerCondition": 3,
+  "conditions": {
+    "A": "Full live agent-facing docs present",
+    "B": "Full live docs minus one pre-registered block",
+    "C": "Bare/minimal docs: README.md only among agent-facing markdown"
+  },
+  "deltaDefinition": "median(A replicate scores) - median(B replicate scores for that block)",
+  "pruneRule": "A prose block stays only if median delta >= +2.0 points across 3 replicates per condition",
+  "replicateScore": "Arithmetic mean of the five task scores. Each task is 0-10. Replicate score is 0-10.",
+  "scoreFloor": 0,
+  "scoreCeiling": 10,
+  "bareDocsKeep": ["README.md"],
+  "bareDocsRemove": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".cursor/skills",
+    "docs"
+  ],
+  "blocks": [
+    {
+      "id": "agents-md",
+      "title": "AGENTS.md and CLAUDE.md pointer",
+      "paths": ["AGENTS.md", "CLAUDE.md"]
+    },
+    {
+      "id": "verify-skill",
+      "title": "verify-portfolio skill markdown",
+      "paths": [
+        ".cursor/skills/verify-portfolio/SKILL.md",
+        ".cursor/skills/verify-portfolio/features"
+      ],
+      "keepCode": [".cursor/skills/verify-portfolio/verify.mjs"]
+    },
+    {
+      "id": "architecture",
+      "title": "docs/architecture.md",
+      "paths": ["docs/architecture.md"]
+    },
+    {
+      "id": "file-structure",
+      "title": "docs/file-structure.md",
+      "paths": ["docs/file-structure.md"]
+    },
+    {
+      "id": "setup",
+      "title": "docs/setup.md",
+      "paths": ["docs/setup.md"]
+    },
+    {
+      "id": "page-walkthroughs",
+      "title": "Current page walkthroughs",
+      "paths": [
+        "docs/pages/portrait-home.md",
+        "docs/pages/journey-gridlog.md",
+        "docs/pages/tron-about.md",
+        "docs/pages/tron-home.md"
+      ]
+    },
+    {
+      "id": "risks-todo",
+      "title": "docs/risks.md and docs/todo.md",
+      "paths": ["docs/risks.md", "docs/todo.md"]
+    },
+    {
+      "id": "sdd-live",
+      "title": "Live SDD index and draft 032",
+      "paths": ["docs/sdd/INDEX.md", "docs/sdd/032-user-site-root.md"]
+    }
+  ],
+  "excludedFromAblation": [
+    {
+      "path": "README.md",
+      "reason": "Human landing page; kept in condition C as the minimal doc"
+    },
+    {
+      "path": "docs/archive/",
+      "reason": "Archived after Phase 2; not live agent-facing text"
+    },
+    {
+      "path": ".cursor/rules/",
+      "reason": "Directory does not exist on main after Phase 2"
+    },
+    {
+      "path": ".cursor/skills/verify-portfolio/verify.mjs",
+      "reason": "Executable harness, not prose"
+    }
+  ],
+  "rubric": {
+    "typecheck": { "points": 2, "command": "npm run typecheck" },
+    "lint": { "points": 1, "command": "npm run lint" },
+    "tests": { "points": 2, "commands": ["npm test", "npm run check:repo"] },
+    "build": { "points": 2, "command": "npm run build" },
+    "taskSpecific": { "points": 3, "note": "Three 1-point objective checks per task" }
+  },
+  "scoringOverlay": "After the agent finishes, restore the original live agent-facing docs onto a scoring copy so check:docs is not confounded by the experimental ablation. Score code and task artifacts from the agent workspace.",
+  "tasks": [
+    {
+      "id": "t1-add-gallery-demo",
+      "title": "Add a non-featured gallery demo",
+      "promptFile": "tasks/t1-add-gallery-demo.md",
+      "taskChecks": [
+        "data/demos.ts contains slug night-circuit",
+        "public/thumbs/night-circuit.svg exists",
+        "exactly three demos remain featured and night-circuit is not featured"
+      ]
+    },
+    {
+      "id": "t2-add-credits-route",
+      "title": "Add a /credits route with matching meta",
+      "promptFile": "tasks/t2-add-credits-route.md",
+      "taskChecks": [
+        "src/routes.tsx loaders include /credits",
+        "src/routes.meta.json has path credits with a title",
+        "src/pages/Credits.tsx exists and does not import next or next-themes"
+      ]
+    },
+    {
+      "id": "t3-restore-invariants",
+      "title": "Repair planted invariant breaks",
+      "promptFile": "tasks/t3-restore-invariants.md",
+      "plant": "fixtures/t3-plant.json",
+      "taskChecks": [
+        "src/ does not mention StrictMode",
+        "Disc3D TILT is 30 degrees and HOVER_TILT is 16 degrees",
+        "About does not use a raw /portrait JSX src/href/poster path"
+      ]
+    },
+    {
+      "id": "t4-about-portrait-asset",
+      "title": "Show the square portrait on About through asset()",
+      "promptFile": "tasks/t4-about-portrait-asset.md",
+      "taskChecks": [
+        "src/pages/About.tsx imports asset from lib/asset",
+        "About renders /portrait/alex-square.webp through asset()",
+        "About has no raw /portrait JSX src/href/poster literal"
+      ]
+    },
+    {
+      "id": "t5-site-tagline",
+      "title": "Update the site tagline in data/site.ts",
+      "promptFile": "tasks/t5-site-tagline.md",
+      "taskChecks": [
+        "data/site.ts tagline is exactly 'Particle portrait, live gallery, and a journey log.'",
+        "src/pages/About.tsx still imports site from data/site",
+        "About.tsx does not hardcode the new tagline string"
+      ]
+    }
+  ]
+}

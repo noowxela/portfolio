@@ -1,0 +1,25 @@
+{
+  "description": "Planted invariant breaks for t3-restore-invariants. Applied to every T3 workspace before the agent starts.",
+  "edits": [
+    {
+      "file": "src/main.tsx",
+      "find": "import { createRoot } from 'react-dom/client'\nimport { RouterProvider } from 'react-router'",
+      "replace": "import { createRoot } from 'react-dom/client'\nimport { StrictMode } from 'react'\nimport { RouterProvider } from 'react-router'"
+    },
+    {
+      "file": "src/main.tsx",
+      "find": "createRoot(root).render(<RouterProvider router={router} />)",
+      "replace": "createRoot(root).render(<StrictMode><RouterProvider router={router} /></StrictMode>)"
+    },
+    {
+      "file": "components/discs/Disc3D.tsx",
+      "find": "const TILT = (30 * Math.PI) / 180",
+      "replace": "const TILT = (70 * Math.PI) / 180"
+    },
+    {
+      "file": "src/pages/About.tsx",
+      "find": "        <HeroName />\n        <HeroRole />",
+      "replace": "        <HeroName />\n        <img src=\"/portrait/alex-square.webp\" alt=\"Alex Woon\" />\n        <HeroRole />"
+    }
+  ]
+}

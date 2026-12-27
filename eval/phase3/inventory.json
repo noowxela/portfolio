@@ -1,0 +1,177 @@
+{
+  "generatedAt": "2026-12-27T04:21:36.354Z",
+  "liveFiles": [
+    {
+      "path": ".cursor/skills/verify-portfolio/SKILL.md",
+      "bytes": 2327
+    },
+    {
+      "path": ".cursor/skills/verify-portfolio/features/README.md",
+      "bytes": 910
+    },
+    {
+      "path": ".cursor/skills/verify-portfolio/features/about.md",
+      "bytes": 373
+    },
+    {
+      "path": ".cursor/skills/verify-portfolio/features/discs.md",
+      "bytes": 498
+    },
+    {
+      "path": ".cursor/skills/verify-portfolio/features/home.md",
+      "bytes": 645
+    },
+    {
+      "path": ".cursor/skills/verify-portfolio/features/journey.md",
+      "bytes": 758
+    },
+    {
+      "path": ".cursor/skills/verify-portfolio/features/noelite.md",
+      "bytes": 378
+    },
+    {
+      "path": ".cursor/skills/verify-portfolio/features/noelite2.md",
+      "bytes": 450
+    },
+    {
+      "path": ".cursor/skills/verify-portfolio/features/work.md",
+      "bytes": 467
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 3352
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 11
+    },
+    {
+      "path": "docs/architecture.md",
+      "bytes": 5288
+    },
+    {
+      "path": "docs/file-structure.md",
+      "bytes": 3040
+    },
+    {
+      "path": "docs/pages/journey-gridlog.md",
+      "bytes": 1790
+    },
+    {
+      "path": "docs/pages/portrait-home.md",
+      "bytes": 2075
+    },
+    {
+      "path": "docs/pages/tron-about.md",
+      "bytes": 1343
+    },
+    {
+      "path": "docs/pages/tron-home.md",
+      "bytes": 1936
+    },
+    {
+      "path": "docs/risks.md",
+      "bytes": 1670
+    },
+    {
+      "path": "docs/sdd/032-user-site-root.md",
+      "bytes": 6796
+    },
+    {
+      "path": "docs/sdd/INDEX.md",
+      "bytes": 4096
+    },
+    {
+      "path": "docs/setup.md",
+      "bytes": 1054
+    },
+    {
+      "path": "docs/todo.md",
+      "bytes": 379
+    }
+  ],
+  "liveBytes": 39636,
+  "blocks": [
+    {
+      "id": "agents-md",
+      "title": "AGENTS.md and CLAUDE.md pointer",
+      "files": [
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "bytes": 3363
+    },
+    {
+      "id": "verify-skill",
+      "title": "verify-portfolio skill markdown",
+      "files": [
+        ".cursor/skills/verify-portfolio/SKILL.md",
+        ".cursor/skills/verify-portfolio/features/README.md",
+        ".cursor/skills/verify-portfolio/features/about.md",
+        ".cursor/skills/verify-portfolio/features/discs.md",
+        ".cursor/skills/verify-portfolio/features/home.md",
+        ".cursor/skills/verify-portfolio/features/journey.md",
+        ".cursor/skills/verify-portfolio/features/noelite.md",
+        ".cursor/skills/verify-portfolio/features/noelite2.md",
+        ".cursor/skills/verify-portfolio/features/work.md"
+      ],
+      "bytes": 6806
+    },
+    {
+      "id": "architecture",
+      "title": "docs/architecture.md",
+      "files": [
+        "docs/architecture.md"
+      ],
+      "bytes": 5288
+    },
+    {
+      "id": "file-structure",
+      "title": "docs/file-structure.md",
+      "files": [
+        "docs/file-structure.md"
+      ],
+      "bytes": 3040
+    },
+    {
+      "id": "setup",
+      "title": "docs/setup.md",
+      "files": [
+        "docs/setup.md"
+      ],
+      "bytes": 1054
+    },
+    {
+      "id": "page-walkthroughs",
+      "title": "Current page walkthroughs",
+      "files": [
+        "docs/pages/journey-gridlog.md",
+        "docs/pages/portrait-home.md",
+        "docs/pages/tron-about.md",
+        "docs/pages/tron-home.md"
+      ],
+      "bytes": 7144
+    },
+    {
+      "id": "risks-todo",
+      "title": "docs/risks.md and docs/todo.md",
+      "files": [
+        "docs/risks.md",
+        "docs/todo.md"
+      ],
+      "bytes": 2049
+    },
+    {
+      "id": "sdd-live",
+      "title": "Live SDD index and draft 032",
+      "files": [
+        "docs/sdd/032-user-site-root.md",
+        "docs/sdd/INDEX.md"
+      ],
+      "bytes": 10892
+    }
+  ],
+  "ungrouped": [],
+  "rulesDirPresent": false,
+  "archivePresent": true
+}
