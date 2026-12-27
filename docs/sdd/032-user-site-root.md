@@ -3,7 +3,7 @@
 - **Repo:** `01_project/o000o_active/portfolio`
 - **Status:** `draft`
 - **Date:** 2026-10-18
-- **Related:** [architecture.md](../architecture.md), [031-vite-migration.md](./031-vite-migration.md)
+- **Related:** [architecture.md](../architecture.md), [031-vite-migration.md](../archive/sdd/031-vite-migration.md)
 
 ## 1. Context / current architecture
 
@@ -22,7 +22,7 @@ GitHub only serves `https://noowxela.github.io/` from a repository named exactly
 - A second repository that only redirects `/portfolio/` to `/`.
 - Keeping `https://noowxela.github.io/portfolio/...` working after the move.
 - Renaming the local folder `portfolio/`.
-- Moving dev from port 3001 to 3000 (still listed in `docs/todo.md`).
+- Moving dev from port 3001 to 3000.
 - Changing disc tilt, routes, or page content.
 
 ## 3. Questions asked and answers

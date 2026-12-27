@@ -3,8 +3,10 @@
 // 1. Routes stay in sync: every page in src/routes.tsx loaders has an entry in src/routes.meta.json
 //    (titles, descriptions, prerendered shells, sitemap) and the other way round.
 // 2. Public files referenced by root-absolute paths in data/, components/, src/ and lib/ exist in public/.
-// 3. No Next.js leftovers: no next/* imports, app/ dir or next.config.* (the site is Vite + React Router).
+// 3. No Next.js leftovers: no next/* or next-themes imports, app/ dir or next.config.* (the site is Vite + React Router).
 // 4. No env files except .env.example are tracked.
+// 5. No NEXT_PUBLIC_ or GITHUB_PAGES reads in app source (Vite uses import.meta.env / asset()).
+// 6. No StrictMode in src/ (a double mount creates and destroys the WebGL scenes twice).
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,7 +37,11 @@ for (const f of tracked.filter(f => /^(data|components|src|lib)\/.*\.(tsx?|jsx?)
 
 // --- 3. Next.js leftovers ---
 for (const f of tracked.filter(f => /\.(tsx?|jsx?|mjs)$/.test(f))) {
-  if (/from\s+['"]next(\/[^'"]*)?['"]/.test(read(f))) errors.push(`${f}: imports from next/*; this site is Vite + React Router`);
+  const text = read(f);
+  if (/from\s+['"]next(\/[^'"]*)?['"]/.test(text)) errors.push(`${f}: imports from next/*; this site is Vite + React Router`);
+  if (/from\s+['"]next-themes['"]/.test(text) || /import\s*\(\s*['"]next-themes['"]\s*\)/.test(text)) {
+    errors.push(`${f}: imports next-themes; theme lives in src/theme.tsx`);
+  }
 }
 if (tracked.some(f => /^next\.config\./.test(f) || /^app\//.test(f))) errors.push('next.config.* or app/ is tracked; this site is Vite + React Router');
 
@@ -43,6 +49,21 @@ if (tracked.some(f => /^next\.config\./.test(f) || /^app\//.test(f))) errors.pus
 for (const f of tracked) {
   const base = path.basename(f);
   if (/^\.env(\..+)?$/.test(base) && base !== '.env.example') errors.push(`${f}: env files must not be committed`);
+}
+
+// --- 5. Vite env, not Next public env ---
+const envScan = tracked.filter(f =>
+  f === 'vite.config.ts' || f === 'index.html' || /^(src|components|lib|data)\//.test(f),
+);
+for (const f of envScan) {
+  const text = read(f);
+  if (text.includes('NEXT_PUBLIC_')) errors.push(`${f}: reads NEXT_PUBLIC_*; this site uses Vite env and asset()`);
+  if (text.includes('GITHUB_PAGES')) errors.push(`${f}: reads GITHUB_PAGES; base is set in vite.config.ts`);
+}
+
+// --- 6. no StrictMode in src/ ---
+for (const f of tracked.filter(f => /^src\/.*\.(tsx?|jsx?)$/.test(f))) {
+  if (/\bStrictMode\b/.test(read(f))) errors.push(`${f}: StrictMode is not used; a double mount remounts the WebGL scenes`);
 }
 
 if (errors.length) {
