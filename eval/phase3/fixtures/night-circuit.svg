@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Night Circuit">
+  <rect width="640" height="360" fill="#05070d"/>
+  <path d="M40 280 C 160 80, 480 80, 600 280" fill="none" stroke="#5ce1ff" stroke-width="8"/>
+  <circle cx="320" cy="168" r="18" fill="#ff2b2b"/>
+</svg>

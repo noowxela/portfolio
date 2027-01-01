@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-  { ignores: ['dist', 'out', '.next', 'node_modules', '.verify', 'scripts', 'public', '.cursor'] },
+  { ignores: ['dist', 'out', '.next', 'node_modules', '.verify', 'scripts', 'public', '.cursor', 'eval'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   jsxA11y.flatConfigs.recommended,
