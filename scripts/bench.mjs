@@ -28,6 +28,7 @@ const CONFIG = {
   build: 'npm run build',
   prefix: '/portfolio/',
   viewport: { width: 1280, height: 720 },
+  syncGpu: true,
   settle: 1200,
   scenarios: [
     {
@@ -35,11 +36,11 @@ const CONFIG = {
       path: '/',
       ready: async p => p.waitForSelector('canvas', { timeout: 60000 }),
       drive: async (p, h) => {
-        await h.move(p, 10);
+        await h.move(p, 4);
         await p.mouse.wheel(0, 500);
-        await h.waitFrames(p, 10);
+        await h.waitFrames(p, 4);
         await p.mouse.wheel(0, 700);
-        await h.waitFrames(p, 10);
+        await h.waitFrames(p, 4);
       },
       visualDrive: async p => { await p.evaluate(() => window.scrollTo(0, 0)); },
       visualSteps: 10,
@@ -147,14 +148,17 @@ function serve(dir) {
   });
 }
 
-function instrument({ visual }) {
+function instrument({ visual, syncGpu }) {
   const realNow = performance.now.bind(performance);
   const B = window.__bench = {
     firstFrame: null, draws: 0, glDraws: 0, canvasDraws: 0, triangles: 0,
     recording: false, frames: [], renderIntervals: [], cpu: [], drawCounts: [],
     pendingCpu: 0, last: null, lastRender: null, visual,
   };
+  const syncContexts = new Set();
+  const syncPixels = new Uint8Array(4);
   const count = (ctx, kind, tris = 0) => {
+    if (syncGpu && kind === 'gl') syncContexts.add(ctx);
     const c = ctx.canvas;
     if (!c || (typeof HTMLCanvasElement !== 'undefined' && c instanceof HTMLCanvasElement && !c.isConnected)) return;
     B.draws++;
@@ -232,7 +236,22 @@ function instrument({ visual }) {
   window.requestAnimationFrame = function (cb) {
     return schedule(t => {
       const start = realNow();
-      try { return cb(t); } finally { B.pendingCpu += realNow() - start; }
+      try { return cb(t); } finally {
+        B.pendingCpu += realNow() - start;
+        // Optionally wait for queued GPU work so frame intervals include software rendering.
+        if (syncGpu && B.recording && syncContexts.size) {
+          for (const gl of syncContexts) {
+            if (gl.isContextLost()) continue;
+            const webgl2 = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
+            const previous = webgl2 ? gl.getParameter(gl.READ_FRAMEBUFFER_BINDING) : gl.getParameter(gl.FRAMEBUFFER_BINDING);
+            const binding = webgl2 ? gl.READ_FRAMEBUFFER : gl.FRAMEBUFFER;
+            gl.bindFramebuffer(binding, null);
+            gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, syncPixels);
+            gl.bindFramebuffer(binding, previous);
+          }
+          syncContexts.clear();
+        }
+      }
     });
   };
   window.cancelAnimationFrame = id => unschedule(id);
@@ -441,7 +460,7 @@ async function open(browser, server, scenario, visual = false) {
   try {
     if (CONFIG.offline) await context.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, r => r.abort());
     if (CONFIG.init) await context.addInitScript(CONFIG.init);
-    await context.addInitScript(instrument, { visual });
+    await context.addInitScript(instrument, { visual, syncGpu: !!CONFIG.syncGpu && !visual });
     const cdp = await context.newCDPSession(page);
     await page.goto(server.url + scenario.path, { waitUntil: 'load', timeout: 90000 });
     await page.waitForFunction(() => window.__bench?.firstFrame !== null && window.__bench?.firstFrame !== undefined, null, { timeout: scenario.timeout || 60000 });
@@ -682,7 +701,19 @@ async function main() {
       fs.writeFileSync(opt('json'), JSON.stringify({ results, summary }, null, 2));
     }
   } finally {
-    await browser.close();
+    const closed = await Promise.race([browser.close().then(() => true, () => true), sleep(3000).then(() => false)]);
+    if (!closed) {
+      // Only terminate browser children of this benchmark process.
+      const killChildren = pid => {
+        let children = [];
+        try { children = fs.readFileSync('/proc/' + pid + '/task/' + pid + '/children', 'utf8').trim().split(/\s+/).filter(Boolean).map(Number); } catch {}
+        for (const child of children) {
+          killChildren(child);
+          try { if (/chrom/i.test(fs.readFileSync('/proc/' + child + '/comm', 'utf8'))) process.kill(child, 'SIGKILL'); } catch {}
+        }
+      };
+      killChildren(process.pid);
+    }
     await Promise.all(Object.values(servers).map(s => s.close()));
   }
 }
