@@ -3,7 +3,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { restoreLiveDocs } from './conditions.mjs';
 import { copyRepo, ensureDir, readJson, rmrf, writeJson } from './fsutil.mjs';
-import { phase3Dir, scoresDir } from './paths.mjs';
+import { phase3Dir, repoRoot, scoresDir } from './paths.mjs';
 
 function runCommand(workspace, command) {
   const result = spawnSync(command, {
@@ -44,6 +44,45 @@ export async function scoreWorkspace({ runId, workspace, skipInstall = false }) 
   rmrf(scoringRoot);
   copyRepo(workspace, scoringRoot);
   restoreLiveDocs(scoringRoot, snapshotRoot, liveFiles);
+
+  // The agent never sees the harness. Restore it, and files removed only by
+  // condition C, solely in the separate scoring copy.
+  const evalSource = path.join(repoRoot, 'eval');
+  rmrf(path.join(scoringRoot, 'eval'));
+  // Scoring copies live under eval itself, so copy allowed entries individually.
+  const excluded = new Set([
+    'phase3/.work',
+    'phase3/.blind',
+    'phase3/results/scores',
+    'phase3/results/scorecard.json',
+    'phase3/results/scorecard.md',
+  ]);
+  function restoreEval(rel = "") {
+    if (excluded.has(rel)) return;
+    const src = path.join(evalSource, rel);
+    const dest = path.join(scoringRoot, "eval", rel);
+    if (fs.statSync(src).isDirectory()) {
+      fs.mkdirSync(dest, { recursive: true });
+      for (const name of fs.readdirSync(src)) {
+        restoreEval(rel ? rel + "/" + name : name);
+      }
+    } else {
+      fs.copyFileSync(src, dest);
+    }
+  }
+  restoreEval();
+  for (const rel of [
+    'tests/phase3-harness.test.mjs',
+    'docs/archive',
+    '.cursor/skills/verify-portfolio/verify.mjs',
+  ]) {
+    const from = path.join(snapshotRoot, rel);
+    if (!fs.existsSync(from)) continue;
+    const to = path.join(scoringRoot, rel);
+    rmrf(to);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.cpSync(from, to, { recursive: true });
+  }
   spawnSync('git', ['init'], { cwd: scoringRoot, encoding: 'utf8' });
   gitAdd(scoringRoot);
 
