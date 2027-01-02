@@ -28,7 +28,6 @@ const CONFIG = {
   build: 'npm run build',
   prefix: '/portfolio/',
   viewport: { width: 1280, height: 720 },
-  syncGpu: true,
   settle: 1200,
   scenarios: [
     {
