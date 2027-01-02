@@ -38,3 +38,9 @@ npm test
 npm run check:repo
 npm run check:docs
 ```
+
+## Commits and releases
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) for commit messages and squash-merge PR titles: `feat: …` for a new feature, `fix: …` for a bug fix, and `docs:`, `chore:`, `ci:` or `refactor:` for other changes. Mark a breaking change with `!` (for example `feat!: …`).
+
+[release-please](https://github.com/googleapis/release-please) opens a release PR that updates the version and `CHANGELOG.md`. Merging that PR creates a `vX.Y.Z` tag and a GitHub Release. Deployment to the live site continues independently whenever `main` is updated.
